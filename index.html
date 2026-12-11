@@ -13,7 +13,8 @@
     
     body {
       background-color: #000000;
-      height: 100vh;
+      min-height: 100vh;
+      min-height: 100svh;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -32,6 +33,21 @@
     .logo-link:hover {
       transform: scale(1.05);
     }
+
+    .logo-link:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 8px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .logo-link {
+        transition: none;
+      }
+
+      .logo-link:hover {
+        transform: none;
+      }
+    }
     
     .logo {
       max-width: 300px;
@@ -41,7 +57,7 @@
 </head>
 <body>
   <div class="logo-container">
-    <a href="https://forms.gle/kcn1n4Pgz1NRwG129" target="_blank" class="logo-link">
+    <a href="https://forms.gle/kcn1n4Pgz1NRwG129" target="_blank" rel="noopener noreferrer" class="logo-link">
       <img src="images/logo-branco-horizontal.png" alt="Simbiose" class="logo">
     </a>
   </div>
