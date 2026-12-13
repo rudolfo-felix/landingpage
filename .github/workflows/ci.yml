@@ -29,6 +29,7 @@ jobs:
       - name: Run integration smoke scripts if present
         run: |
           if [ -d tests/integration ]; then
+            node --test tests/integration/*.test.mjs
             find tests/integration -type f -name '*.sh' -exec bash -n {} +
             find tests/integration -type f -name '*.py' -exec python3 -m py_compile {} +
           fi
