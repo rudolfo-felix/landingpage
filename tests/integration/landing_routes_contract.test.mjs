@@ -162,3 +162,10 @@ test('rotas inexistentes, path traversal e submissão CTA local têm comportamen
 	assert.equal(badSubmit.status, 400);
 	assert.equal((await badSubmit.json()).ok, false);
 });
+
+test('o formulário tem uma ação textual visível no próprio link', async () => {
+	const html = await (await fetch(origin)).text();
+	const link = html.match(/<a\b[^>]*href="https:\/\/forms\.gle\/kcn1n4Pgz1NRwG129"[^>]*>([\s\S]*?)<\/a>/i);
+	assert.ok(link);
+	assert.match(link[1].replace(/<[^>]+>/g, ''), /Get in touch/);
+});
