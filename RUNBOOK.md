@@ -19,3 +19,7 @@ Verificar em `http://localhost:8080` que `index.html` e os ficheiros em `images/
   git revert <commit-sha>
   ```
   e confirmar a reposição do `index.html` anterior.
+
+## Confirmação de contactos
+
+O teste local de submissão usa exclusivamente um servidor de teste. Verificar separadamente que “Get in touch” abre o formulário “Gratitude for the connection”. Uma abertura não conta como conversão. Para comprovar a entrega, seguir FUNIL.md de simbiose_capture e confirmar a mesma referência na resposta e no CRM.
