@@ -46,6 +46,7 @@ test('página publicada responde por HTTP e todos os recursos locais referenciad
 	for (const asset of localAssets) {
 		const assetResponse = await fetch(new URL(asset, origin));
 		assert.equal(assetResponse.status, 200, `recurso local inválido: ${asset}`);
-		assert.ok(Number(assetResponse.headers.get('content-length') ?? 1) > 0);
+		const body = await assetResponse.arrayBuffer();
+		assert.ok(body.byteLength > 0, `recurso local vazio: ${asset}`);
 	}
 });
